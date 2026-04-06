@@ -380,13 +380,12 @@ const updatePurchasedProperty = async (req, res) => {
   }
 };
 
-// Add this to module.exports
 module.exports = {
   getMyProperties,
   getProperty,
   createProperty,
   updateProperty,
   deleteProperty,
-  updatePurchasedProperty // Add this line
+  updatePurchasedProperty 
 };
 
