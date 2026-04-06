@@ -163,11 +163,11 @@ const getImageUrl = (imagePath) => {
       const response = await API.put(`/purchase-requests/${requestId}/accept`);
       if (response.data.success) {
         toast.success("Purchase request accepted! Property transferred to seller.");
-        await fetchPurchaseRequests(); // Wait for refresh
-        await fetchBuilderProperties(); // Refresh properties list
+        await fetchPurchaseRequests(); 
+        await fetchBuilderProperties(); 
       }
     } catch (error) {
-      toast.error(error.response?.data?.message || "Failed to accept request");
+      toast.error(error.response?.data?.message );
     }
   };
 

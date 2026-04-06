@@ -6,7 +6,8 @@ const getBuilderProperties = async (req, res) => {
   try {
     console.log("Fetching properties for builder:", req.user._id);
     const properties = await Property.find({ 
-      builder: req.user._id 
+      builder: req.user._id, 
+       isDeleted: { $ne: true }  
     }).sort("-createdAt");
     
     console.log(`Found ${properties.length} properties for builder`);
@@ -254,7 +255,7 @@ const deleteProperty = async (req, res) => {
       property.isDeleted = true;
       property.deletedAt = new Date();
       property.deletedBy = req.user._id;
-      property.status = 'deleted_by_builder';
+      // property.status = 'deleted_by_builder';
       await property.save();
       
       res.json({ 
