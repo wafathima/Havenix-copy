@@ -11,7 +11,7 @@ const {
   deleteMilestone,
   getTrackingAnalytics,
   getTrackingSummary
-} = require("../../controllers/builder/trackingController");
+} = require("../../controllers/builder/TrackingController");
 const protect = require("../../middleware/user/authMiddleware");
 const trackingUpload = require("../../middleware/trackingUploadMiddleware");
 
