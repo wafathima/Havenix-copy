@@ -1,5 +1,14 @@
 services:
 
+  mongodb:
+    image: mongo:8
+    container_name: havenix-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
   backend:
     build:
       context: ./backend
@@ -8,6 +17,8 @@ services:
       - "5050:5050"
     env_file:
       - ./backend/.env
+    depends_on:
+      - mongodb
     restart: unless-stopped
 
   frontend:
@@ -19,3 +30,6 @@ services:
     depends_on:
       - backend
     restart: unless-stopped
+
+volumes:
+  mongo_data:
