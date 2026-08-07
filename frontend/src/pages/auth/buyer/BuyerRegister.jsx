@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import API from "../../../api/axios";
 import { FaArrowRight, FaEye, FaEyeSlash, FaHome, FaUser } from "react-icons/fa";
 import toast from "react-hot-toast";
@@ -7,7 +7,7 @@ import { useAuth } from "../../../context/AuthContext";
 
 function BuyerRegister() {
   const navigate = useNavigate();
-  const { role } = useParams();
+  // const { role } = useParams();
   const { login } = useAuth();
 
   const [formData, setFormData] = useState({
@@ -292,9 +292,7 @@ function BuyerRegister() {
                 Already have an account?{' '}
                 <Link to="/login/buyer" className="br2-link" style={{ fontWeight: 500 }}>Login here</Link>
               </p>
-              <Link to="/register" className="br2-link" style={{ fontSize: '0.75rem', color: '#A89880' }}>
-                Other roles? Register here
-              </Link>
+              
             </div>
 
           </div>

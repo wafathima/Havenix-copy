@@ -24,33 +24,10 @@ const app = express();
 const server = http.createServer(app);
 const io = initializeSocket(server);
 
-// app.use(cors({
-//   origin: "http://localhost:4000",
-//   credentials: true,
-//   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS','PATCH'],
-//   allowedHeaders: ['Content-Type', 'Authorization']
-// }));
-
-// In server.js - Update the CORS configuration
-const allowedOrigins = [
-  'http://localhost:4000',           // Local development
-  'https://havenixfront.vercel.app',     // Your Vercel frontend URL (REPLACE THIS)
-  
-];
-
 app.use(cors({
-  origin: function(origin, callback) {
-    // Allow requests with no origin (like mobile apps or curl)
-    if (!origin) return callback(null, true);
-    
-    if (allowedOrigins.indexOf(origin) === -1) {
-      const msg = 'The CORS policy for this site does not allow access from the specified Origin.';
-      return callback(new Error(msg), false);
-    }
-    return callback(null, true);
-  },
+  origin: "http://localhost:4000",
   credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS','PATCH'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 

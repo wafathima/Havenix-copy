@@ -23,8 +23,7 @@ function Properties() {
         setLoading(true);
         const { data } = await axios.get("/properties");
         
-        // REMOVED: Don't transform sold to available - show actual status
-        // Just set the properties as they come from the database
+       
         setProperties(data);
         setFilteredProperties(data);
       } catch (error) {
