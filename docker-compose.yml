@@ -1,35 +1,95 @@
+#docker-compose.yml
 services:
-
   mongodb:
     image: mongo:8
-    container_name: havenix-mongo
+    container_name: havenix-copy-mongo
     ports:
       - "27017:27017"
     volumes:
       - mongo_data:/data/db
     restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: iamsuperman
+    command: ["--auth"]
+    healthcheck:
+      test: ["CMD", "mongosh", "-u", "admin", "-p", "iamsuperman", "--authenticationDatabase", "admin", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:           # ✅ ADD THIS
+      - havenix-network
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
 
   backend:
     build:
       context: ./backend
-    container_name: havenix-backend
+      dockerfile: Dockerfile
+    container_name: havenix-copy-backend
     ports:
       - "5050:5050"
+      - "9229:9229"
     env_file:
       - ./backend/.env
+    environment:
+      - NODE_ENV=production
+      # - MONGO_URI=mongodb://admin:iamsuperman@mongodb:27017/havenix?authSource=admin
     depends_on:
-      - mongodb
+      mongodb:
+        condition: service_healthy
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5050/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    volumes:
+      - ./backend/uploads:/app/uploads
+    networks:           # ✅ ADD THIS
+      - havenix-network
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1.5G
 
   frontend:
     build:
       context: ./frontend
-    container_name: havenix-frontend
+      dockerfile: Dockerfile
+    container_name: havenix-copy-frontend
     ports:
       - "4000:80"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5050
+      - REACT_APP_WEBSOCKET_URL=ws://localhost:5050
     depends_on:
       - backend
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:           # ✅ ADD THIS
+      - havenix-network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+networks:               # ✅ ADD THIS SECTION
+  havenix-network:
+    driver: bridge
 
 volumes:
   mongo_data:
+    name: havenix_mongo_data

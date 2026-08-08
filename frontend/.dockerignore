@@ -1,3 +1,11 @@
+# node_modules
+# build
+# .git
+# .gitignore
+# .env.local
+# .env.production
+# npm-debug.log
+
 node_modules
 build
 .git
@@ -5,3 +13,7 @@ build
 .env.local
 .env.production
 npm-debug.log
+*.log
+.DS_Store
+coverage
+.nyc_output
