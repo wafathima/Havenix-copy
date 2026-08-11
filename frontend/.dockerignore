@@ -1,11 +1,3 @@
-# node_modules
-# build
-# .git
-# .gitignore
-# .env.local
-# .env.production
-# npm-debug.log
-
 node_modules
 build
 .git

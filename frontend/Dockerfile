@@ -1,34 +1,27 @@
-
 # frontend/Dockerfile
 FROM node:22-alpine AS builder
 
 WORKDIR /app
 
-# Accept build arguments
 ARG REACT_APP_API_URL
 ARG REACT_APP_WEBSOCKET_URL
 
-# Set environment variables
 ENV REACT_APP_API_URL=$REACT_APP_API_URL
 ENV REACT_APP_WEBSOCKET_URL=$REACT_APP_WEBSOCKET_URL
 
 COPY package*.json ./
 
-# Install dependencies
 RUN npm ci && npm cache clean --force
 
 COPY . .
 
-# Build with environment variables - Vite builds to 'dist'
 RUN npm run build
 
-# Production stage
+
 FROM nginx:alpine
 
-# ✅ CHANGE THIS LINE - Vite uses 'dist' not 'build'
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Nginx configuration
 RUN rm -rf /etc/nginx/conf.d/default.conf
 RUN echo 'server { \
     listen 80; \
