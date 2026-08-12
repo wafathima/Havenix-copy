@@ -17,6 +17,8 @@ import {
 } from "react-icons/fa";
 import { MdOutlinePayment, MdOutlineReceipt } from "react-icons/md";
 import toast from "react-hot-toast";
+import { BASE_URL } from '../../../api/axios';
+
 
 export default function ExpenseDetails() {
   const { user } = useContext(AuthContext);
@@ -619,7 +621,7 @@ export default function ExpenseDetails() {
         
         {/* Construct the full image URL */}
         {(() => {
-          const baseURL = 'http://localhost:5050';
+          const baseURL = BASE_URL;
           const receiptUrl = expense.receipt.startsWith('http') 
             ? expense.receipt 
             : `${baseURL}${expense.receipt}`;

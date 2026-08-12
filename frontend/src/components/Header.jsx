@@ -12,6 +12,7 @@ import {
   HiOutlineChat,
 } from "react-icons/hi";
 import { FaHome } from "react-icons/fa";
+import { BASE_URL } from '../api/axios';
 
 function Header() {
   const { user, logout } = useContext(AuthContext);
@@ -26,7 +27,7 @@ function Header() {
     if (user?.profilePic) {
       let picUrl = user.profilePic;
       if (picUrl.startsWith('/uploads')) {
-        picUrl = `http://localhost:5050${picUrl}`;
+        picUrl = `${BASE_URL}${picUrl}`;
       }
       setProfilePic(picUrl);
     } else {

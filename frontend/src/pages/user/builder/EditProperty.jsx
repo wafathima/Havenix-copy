@@ -5,6 +5,8 @@ import API from "../../../api/axios";
 import { FaHome, FaMapMarkerAlt, FaBed, FaBath, FaRulerCombined, FaArrowLeft, FaUpload, FaTimes, FaImage, FaBolt, FaDumbbell, FaWifi, FaVideo } from "react-icons/fa";
 import { MdBalcony, MdSecurity, MdKitchen, MdPets, MdAcUnit, MdOutlinePool, MdOutlineLocalParking } from "react-icons/md";
 import toast from "react-hot-toast";
+import { BASE_URL } from '../../../api/axios';
+
 
 function EditProperty() {
   const { id } = useParams();
@@ -57,8 +59,8 @@ function EditProperty() {
   const getImageUrl = (imagePath) => {
     if (!imagePath) return '';
     if (imagePath.startsWith('http')) return imagePath;
-    if (imagePath.startsWith('/uploads')) return `http://localhost:5050${imagePath}`;
-    return `http://localhost:5050/${imagePath}`;
+    if (imagePath.startsWith('/uploads')) return `${BASE_URL}${imagePath}`;
+    return `${BASE_URL}/${imagePath}`;
   };
 
   useEffect(() => {

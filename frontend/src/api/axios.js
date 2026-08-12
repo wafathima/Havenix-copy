@@ -1,7 +1,11 @@
 import axios from "axios";
 
+// const API = axios.create({
+//   baseURL: "http://localhost:5050/api/" 
+// });
+
 const API = axios.create({
-  baseURL: "http://localhost:5050/api/" 
+  baseURL: process.env.REACT_APP_API_URL
 });
 
 API.interceptors.request.use((config) => {
@@ -42,4 +46,7 @@ API.interceptors.response.use(
   }
 );
 
-export default API;
+// export default API;
+export const BASE_URL =
+  process.env.REACT_APP_API_URL?.replace(/\/api\/?$/, '') ||
+  'http://localhost:5050';

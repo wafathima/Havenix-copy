@@ -5,6 +5,8 @@ import { FiHome, FiArrowRight, FiSearch } from "react-icons/fi";
 import herobg3 from "../../image/herobg3.png"; 
 import API from "../../api/axios";
 import toast from "react-hot-toast";
+import { BASE_URL } from '../../api/axios';
+
 
 function Home() {
   const [featuredProperties, setFeaturedProperties] = useState([]);
@@ -109,7 +111,7 @@ function Home() {
   }
   
   if (imagePath.startsWith('/uploads')) {
-    return `http://localhost:5050${imagePath}`;
+    return `${BASE_URL}${imagePath}`;
   }
   
   // Fallback

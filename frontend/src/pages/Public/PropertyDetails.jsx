@@ -17,6 +17,8 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { MdBalcony, MdSecurity, MdKitchen, MdPets, MdAcUnit } from "react-icons/md";
 import toast from "react-hot-toast";
 import PropertyMap from "../../components/PropertyMap";
+import { BASE_URL } from '../../api/axios';
+
 
 function PropertyDetails() {
   const { id } = useParams();
@@ -538,7 +540,7 @@ const getImageUrl = (imagePath) => {
   }
   
   if (imagePath.startsWith('/uploads')) {
-    return `http://localhost:5050${imagePath}`;
+    return `${BASE_URL}${imagePath}`;
   }
   
   // Fallback

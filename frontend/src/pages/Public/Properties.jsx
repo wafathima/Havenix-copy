@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import axios from "../../api/axios";
 import { FaSearch, FaFilter, FaBed, FaBath, FaArrowRight, FaHome, FaMapMarkerAlt } from "react-icons/fa";
 import { Toaster } from "react-hot-toast";
+import { BASE_URL } from '../../api/axios';
 
 function Properties() {
   const [properties, setProperties] = useState([]);
@@ -90,7 +91,7 @@ function Properties() {
   const getImageUrl = (imagePath) => {
     if (!imagePath) return '';
     if (imagePath.startsWith('http')) return imagePath;
-    if (imagePath.startsWith('/uploads')) return `http://localhost:5050${imagePath}`;
+    if (imagePath.startsWith('/uploads')) return `${BASE_URL}${imagePath}`;
     return imagePath;
   };
 

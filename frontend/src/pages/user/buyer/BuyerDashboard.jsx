@@ -17,6 +17,8 @@ import {
 } from "@heroicons/react/24/outline";
 import { HeartIcon as HeartSolid } from "@heroicons/react/24/solid";
 import toast from "react-hot-toast";
+import { BASE_URL } from '../../../api/axios';
+
 
 export default function BuyerDashboard() {
   const { user } = useContext(AuthContext);
@@ -260,11 +262,11 @@ const getImageUrl = (imagePath) => {
   if (imagePath.startsWith('http')) return imagePath;
   
   if (imagePath.startsWith('/uploads')) {
-    return `http://localhost:5050${imagePath}`;
+    return `${BASE_URL}${imagePath}`;
   }
   
   if (imagePath.startsWith('uploads/')) {
-    return `http://localhost:5050/${imagePath}`;
+    return `${BASE_URL}/${imagePath}`;
   }
   
   return imagePath;

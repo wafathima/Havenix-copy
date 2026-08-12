@@ -28,6 +28,8 @@ import {
 import { BiWater, BiCctv } from "react-icons/bi";
 import { GiElectric, GiGardeningShears } from "react-icons/gi";
 import toast from "react-hot-toast";
+import { BASE_URL } from '../../../api/axios';
+
 
 export default function ProjectDetails() {
   const { user } = useContext(AuthContext);
@@ -84,7 +86,7 @@ const getImageUrl = (imagePath) => {
   if (!imagePath) return '';
   if (imagePath.startsWith('http')) return imagePath;
   const cleanPath = imagePath.startsWith('/') ? imagePath : `/${imagePath}`;
-  return `http://localhost:5050${cleanPath}`;
+  return `${BASE_URL}${cleanPath}`;
 };
 
 

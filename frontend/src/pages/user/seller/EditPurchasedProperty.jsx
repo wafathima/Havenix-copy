@@ -11,6 +11,8 @@ import {
   TrashIcon
 } from "@heroicons/react/24/outline";
 import { FaBed, FaBath, FaCar, FaRuler } from "react-icons/fa";
+import { BASE_URL } from '../../../api/axios';
+
 
 export default function EditPurchasedProperty() {
   const { id } = useParams();
@@ -444,7 +446,7 @@ export default function EditPurchasedProperty() {
                 <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                   {images.map((img, idx) => (
                     <div key={idx} style={{ position: 'relative', width: 100, height: 100 }}>
-                      <img src={`http://localhost:5050${img}`} alt={`Property ${idx}`} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 2 }} />
+                      <img src={`${BASE_URL}${img}`} alt={`Property ${idx}`} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 2 }} />
                       <button
                         type="button"
                         onClick={() => handleRemoveExistingImage(img)}

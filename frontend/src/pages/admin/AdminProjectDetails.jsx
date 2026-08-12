@@ -20,6 +20,8 @@ import {
   HiOutlineStar,
 } from "react-icons/hi";
 import { MdOutlineBed, MdOutlineBathroom, MdOutlineBalcony } from 'react-icons/md';
+import { BASE_URL } from '../../api/axios';
+
 
 function AdminProjectDetails() {
   const { projectId } = useParams();
@@ -65,7 +67,7 @@ const getImageUrl = (imagePath) => {
   if (imagePath.startsWith('http')) return imagePath;
   // Remove any leading slash if present and add the correct base URL
   const cleanPath = imagePath.startsWith('/') ? imagePath : `/${imagePath}`;
-  return `http://localhost:5050${cleanPath}`;
+  return `${BASE_URL}${cleanPath}`;
 };
 
   const handleUpdateStatus = async (newStatus) => {

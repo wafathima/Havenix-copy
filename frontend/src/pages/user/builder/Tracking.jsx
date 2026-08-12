@@ -10,6 +10,8 @@ import {
   VideoCameraIcon, ChevronRightIcon
 } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
+import { BASE_URL } from '../../../api/axios';
+
 
 export default function Tracking() {
   const { user } = useContext(AuthContext);
@@ -425,7 +427,7 @@ export default function Tracking() {
   const getMediaUrl = (media) => {
     if (!media || !media.url) return '';
     if (media.url.startsWith('http')) return media.url;
-    const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:5050';
+    const baseUrl = BASE_URL;
     return `${baseUrl}${media.url}`;
   };
 

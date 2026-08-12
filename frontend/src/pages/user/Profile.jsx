@@ -8,6 +8,8 @@ import {
   Shield, Award, Calendar, Heart, Home, Briefcase,
   Star, BadgeCheck, Sparkles,   
 } from "lucide-react";
+import { BASE_URL } from '../../api/axios';
+
 
 function Profile() {
   const { user, updateUser } = useContext(AuthContext);
@@ -53,7 +55,7 @@ function Profile() {
       let pic = DEFAULT_AVATAR;
       if (user.profilePic) {
         if (user.profilePic.startsWith('http')) pic = user.profilePic;
-        else if (user.profilePic.startsWith('/uploads')) pic = `http://localhost:5050${user.profilePic}`;
+        else if (user.profilePic.startsWith('/uploads')) pic = `${BASE_URL}${user.profilePic}`;
         else if (user.profilePic.startsWith('data:image')) pic = user.profilePic;
       }
       setProfilePic(pic);
@@ -112,7 +114,7 @@ function Profile() {
       const fd = new FormData(); fd.append("profilePic", file);
       const res = await userAPI.uploadProfilePic(fd);
       const path = res.profilePic.startsWith('/') ? res.profilePic : `/${res.profilePic}`;
-      setProfilePic(`http://localhost:5050${path}`);
+      setProfilePic(`${BASE_URL}${path}`);
       setShowProfilePicModal(false);
       setMessage({ text: "Profile picture updated!", type: "success" });
     } catch { setMessage({ text: "Upload failed", type: "error" }); }

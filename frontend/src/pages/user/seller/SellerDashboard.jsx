@@ -14,6 +14,8 @@ import {
   ExclamationTriangleIcon, ViewColumnsIcon, ChartBarIcon
 } from "@heroicons/react/24/outline";
 import { FaBed, FaUserTie, FaBath } from "react-icons/fa";
+import { BASE_URL } from '../../../api/axios';
+
 
 export default function SellerDashboard() {
   const { user } = useContext(AuthContext);
@@ -286,8 +288,8 @@ const fetchBuilderPropertiesList = async () => {
   const getImageUrl = (imagePath) => {
     if (!imagePath) return '';
     if (imagePath.startsWith('http')) return imagePath;
-    if (imagePath.startsWith('/uploads')) return `http://localhost:5050${imagePath}`;
-    return imagePath;
+    if (imagePath.startsWith('/uploads')) return `${BASE_URL}${imagePath}`;
+    return `${BASE_URL}/${imagePath}`;
   };
 
   const formatPrice = (n) => {

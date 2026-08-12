@@ -17,6 +17,8 @@ import { TrashIcon } from "@heroicons/react/24/outline";
 import { FaUserTie } from "react-icons/fa";
 import toast from "react-hot-toast";
 import { FaBed } from "react-icons/fa";
+import { BASE_URL } from '../../../api/axios';
+
 
 export default function BuilderDashboard() {
   const { user } = useContext(AuthContext);
@@ -52,9 +54,9 @@ const getImageUrl = (imagePath) => {
   if (!imagePath) return null;
     if (imagePath.startsWith('http')) return imagePath;
     if (imagePath.startsWith('/uploads')) {
-    return `http://localhost:5050${imagePath}`;
+    return `${BASE_URL}${imagePath}`;
   }
-    return `http://localhost:5050/${imagePath}`;
+    return `${BASE_URL}/${imagePath}`;
 };
 
   useEffect(() => {
@@ -846,7 +848,7 @@ const handleDeleteProject = async () => {
                           }}>
                             {p.images && p.images.length > 0 ? (
                               <img 
-                                src={`${API.defaults.baseURL || 'http://localhost:5050'}${p.images[0]}`}
+                                src={`${BASE_URL}${p.images[0]}`}
                                 alt={p.name}
                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                 onError={(e) => {

@@ -25,13 +25,25 @@ export const SocketProvider = ({ children }) => {
 
     console.log('Attempting to connect to Socket.IO...');
     
-    const newSocket = io('http://localhost:5050', {
-      withCredentials: true,
-      transports: ['websocket', 'polling'],
-      reconnection: true,
-      reconnectionAttempts: 5,
-      reconnectionDelay: 1000
-    });
+    // const newSocket = io('http://localhost:5050', {
+    //   withCredentials: true,
+    //   transports: ['websocket', 'polling'],
+    //   reconnection: true,
+    //   reconnectionAttempts: 5,
+    //   reconnectionDelay: 1000
+    // });
+
+    const newSocket = io(
+  process.env.REACT_APP_WEBSOCKET_URL,
+  {
+    withCredentials: true,
+    transports: ['websocket', 'polling'],
+    reconnection: true,
+    reconnectionAttempts: 5,
+    reconnectionDelay: 1000
+  }
+);
+
 
     newSocket.on('connect', () => {
       console.log('✅ Socket connected successfully! ID:', newSocket.id);
