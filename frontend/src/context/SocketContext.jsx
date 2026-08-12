@@ -34,7 +34,7 @@ export const SocketProvider = ({ children }) => {
     // });
 
     const newSocket = io(
-  process.env.REACT_APP_WEBSOCKET_URL,
+  import.meta.env.VITE_WEBSOCKET_URL,
   {
     withCredentials: true,
     transports: ['websocket', 'polling'],
